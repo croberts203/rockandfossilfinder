@@ -1,0 +1,234 @@
+[
+{
+"name": "United States: Southeast",
+"area": "North America",
+"status": "limited",
+"find": "Megalodon and other shark teeth, Ice Age mammals and agatized coral in Florida; shark teeth and whale bone in the Carolinas; quartz, kyanite and gems in Georgia and North Carolina; mosasaur teeth in Alabama and Mississippi",
+"rule": "Rules depend on who owns the land. In Florida, vertebrate fossils other than shark and ray teeth need a state permit on state land. Vertebrate fossils on federal land need a research permit.",
+"link": [
+"Florida Fossil Permit",
+"https://www.floridamuseum.ufl.edu/florida-fossil-permit"
+]
+},
+{
+"name": "United States: Northeast and Great Lakes",
+"area": "North America",
+"status": "limited",
+"find": "Trilobites and eurypterids in New York and Ohio, brachiopods and horn corals across the Ohio Valley, Petoskey stones and Lake Superior agates, Herkimer quartz, Maine and New Hampshire pegmatite gems, fern fossils in Pennsylvania",
+"rule": "Mostly private and state land. Ask the landowner, and check each state park because many ban collecting or limit the amount.",
+"link": [
+"BLM: can I keep this?",
+"https://www.blm.gov/learn/can-i-keep-this"
+]
+},
+{
+"name": "United States: Great Plains",
+"area": "North America",
+"status": "limited",
+"find": "Ammonites and Baculites in South Dakota, mosasaurs and shark teeth in Kansas chalk, Fairburn agates, crinoids in Iowa and Missouri, galena and sphalerite in the Tri-State district",
+"rule": "Vertebrate fossils on federal land need a research permit. Tribal land needs the tribe’s permission.",
+"link": [
+"BLM: collecting fossils",
+"https://www.blm.gov/programs/paleontology/collecting-fossils"
+]
+},
+{
+"name": "United States: Rockies and Southwest",
+"area": "North America",
+"status": "limited",
+"find": "Fossil fish in Wyoming, trilobites in Utah, dinosaur bone (look, do not take), petrified wood, azurite and malachite in Arizona, wulfenite, turquoise, amazonite in Colorado, rhodochrosite",
+"rule": "On most BLM land you may keep reasonable amounts of rocks, common invertebrate and plant fossils, and petrified wood within the daily and yearly limits. Watch for mining claims.",
+"link": [
+"BLM: collecting fossils",
+"https://www.blm.gov/programs/paleontology/collecting-fossils"
+]
+},
+{
+"name": "United States: Pacific, Alaska and Hawaii",
+"area": "North America",
+"status": "limited",
+"find": "Agates and thunder eggs in Oregon, jade and benitoite in California, obsidian, petrified wood in Washington, garnet and gold in Alaska, olivine in Hawaii",
+"rule": "National parks are off limits, and that covers much of Hawaii’s volcanic country. Beach and forest rules vary by state and district.",
+"link": [
+"US Forest Service",
+"https://www.fs.usda.gov/es/node/773896783"
+]
+},
+{
+"name": "Canada: Alberta",
+"area": "North America",
+"status": "limited",
+"find": "Dinosaur bone, ammonites with ammolite, petrified wood",
+"rule": "You may pick up loose surface fossils on provincial Crown land, or on private land with permission, if you live in Alberta. You become the custodian and the province keeps ownership. Digging needs a permit, and parks are closed to collecting.",
+"link": [
+"Royal Tyrrell Museum",
+"https://tyrrellmuseum.com/node/54"
+]
+},
+{
+"name": "Canada: British Columbia",
+"area": "North America",
+"status": "limited",
+"find": "Jade, agate, Cretaceous ammonites on Vancouver Island, Eocene leaves and insects",
+"rule": "Common fossils may be collected from the land surface for recreation. You are a caretaker, not the owner, and the province remains custodian.",
+"link": [
+"BC guidelines",
+"https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/land-water-use/crown-land/fossil-management/guidelines_for_recreational_collecting.pdf"
+]
+},
+{
+"name": "Canada: Atlantic provinces",
+"area": "North America",
+"status": "closed",
+"find": "Coal Age trees and tracks at Joggins, zeolites and agate on the Bay of Fundy, Labrador’s labradorite",
+"rule": "Nova Scotia makes it illegal to dig for or collect fossils without a Heritage Research Permit. Check each province before you go.",
+"link": [
+"Nova Scotia permits",
+"https://cch.novascotia.ca/node/131"
+]
+},
+{
+"name": "Canada: Ontario, Quebec and the Prairies",
+"area": "North America",
+"status": "limited",
+"find": "Amethyst at Thunder Bay, sodalite and apatite at Bancroft, Ordovician trilobites, grossular garnet in southern Quebec",
+"rule": "Each province sets its own rules. In Saskatchewan and Manitoba you are only the custodian of fossils you find.",
+"link": null
+},
+{
+"name": "Mexico",
+"area": "North America",
+"status": "closed",
+"find": "Selenite at Naica, wulfenite and adamite at Mapimí, fire opal in Querétaro, agates in Chihuahua, silver minerals in Zacatecas and Guanajuato; Cretaceous dinosaurs and ammonites in Coahuila to see in museums",
+"rule": "Fossils found in Mexico belong to the nation and must be registered with INAH. Taking, selling or moving them without authorization is a federal offense. Buy minerals from licensed dealers and keep receipts.",
+"link": [
+"INAH registration (Spanish)",
+"https://inah.gob.mx/images/cartel/2025/20250122_RegistroBienesPaleontologicos.pdf"
+]
+},
+{
+"name": "Guatemala, Belize and Honduras",
+"area": "Central America",
+"status": "check",
+"find": "Jadeite in the Motagua Valley, opal in Honduras, obsidian, volcanic minerals",
+"rule": "Jade and obsidian are often archaeological, so never pick up worked pieces. Fossil rules here are not confirmed in this guide, so ask the national museum or heritage office first and assume fossils are protected.",
+"link": null
+},
+{
+"name": "Costa Rica, Nicaragua, Panama and El Salvador",
+"area": "Central America",
+"status": "check",
+"find": "Volcanic rocks, agate and jasper, Miocene shells and sharks in Panama and Costa Rica",
+"rule": "El Salvador treats fossils as cultural heritage. For the other countries, assume fossils are protected and ask the national museum before collecting.",
+"link": null
+},
+{
+"name": "Dominican Republic",
+"area": "Caribbean",
+"status": "limited",
+"find": "Amber with insects, blue larimar, fossil coral reefs",
+"rule": "Amber and larimar are regulated by the Ministry of Energy and Mines, and exporting raw or partly worked pieces needs its approval. Pieces with insects may also need the natural history museum’s permission. Buy finished pieces with a receipt.",
+"link": [
+"Ministry resolution, 2022 (Spanish)",
+"https://mem.gob.do/wp-content/uploads/2019/04/R-MEM-REG-035-2022-Que-Permite-la-Exportacion-de-Ambar-y-Larimar.pdf"
+]
+},
+{
+"name": "Cuba, Jamaica, Puerto Rico and the Lesser Antilles",
+"area": "Caribbean",
+"status": "check",
+"find": "Reef limestone, fossil corals and sea biscuits, bauxite in Jamaica, volcanic rocks and black sand",
+"rule": "Rules differ by island and many protect beaches, coral and fossils. Ask locally first. Puerto Rico also follows US federal rules on federal land.",
+"link": null
+},
+{
+"name": "Colombia",
+"area": "South America",
+"status": "closed",
+"find": "Emeralds at Muzo and Chivor, quartz, marine reptiles and ammonites at Villa de Leyva to see in museums",
+"rule": "Decree 1353 of 2018 protects geological and paleontological heritage, managed by the Colombian Geological Survey. Do not collect fossils. Buy emeralds only from licensed dealers.",
+"link": [
+"Decree 1353 (Spanish)",
+"https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=87724"
+]
+},
+{
+"name": "Venezuela, Guyana, Suriname and French Guiana",
+"area": "South America",
+"status": "check",
+"find": "Gold and diamonds in river gravels, very old shield rocks, giant fossil reptiles from Urumaco",
+"rule": "Gold and diamonds need mining licenses. Assume fossils are protected and ask the national museum. Some mining districts are dangerous to visit.",
+"link": null
+},
+{
+"name": "Ecuador",
+"area": "South America",
+"status": "check",
+"find": "Volcanic rock, obsidian, gold, Ice Age mammals on the Santa Elena coast",
+"rule": "Assume fossils are protected, and take nothing from the Galápagos. Ask the national heritage institute first.",
+"link": null
+},
+{
+"name": "Peru",
+"area": "South America",
+"status": "closed",
+"find": "Pyrite cubes, fluorite, galena and rhodochrosite from Andean mines; whales and megalodon in the Ica desert to see, not collect",
+"rule": "Law 31204 presumes that fossils of scientific, historical or teaching value are national heritage, even before they are officially declared. INGEMMET issues any permits. Buy minerals with paperwork.",
+"link": [
+"Law 31204 (Spanish)",
+"https://www.congreso.gob.pe/Docs/DGP/DIDP/files/ley_31204.pdf"
+]
+},
+{
+"name": "Bolivia",
+"area": "South America",
+"status": "closed",
+"find": "Cassiterite, vivianite, ametrine from Anahí, salt flats at Uyuni, the dinosaur track wall at Cal Orck’o",
+"rule": "Law 530 of 2014 protects paleontological heritage. Do not collect fossils. Buy ametrine and other minerals from licensed sellers.",
+"link": [
+"Law 530 (Spanish)",
+"https://webarchive.unesco.org/web/20200524122945/https://en.unesco.org/sites/default/files/bolivia_ley530_2014_spaorof.pdf"
+]
+},
+{
+"name": "Brazil",
+"area": "South America",
+"status": "closed",
+"find": "Amethyst geodes and agate in Rio Grande do Sul, tourmaline, topaz, aquamarine and quartz in Minas Gerais; Santana and Crato fossil fish and insects to see in museums",
+"rule": "All fossils belong to the nation under Decree-Law 4,146 of 1942, and collecting needs authorization from the mining agency, ANM. Gem minerals are sold legally, so keep invoices.",
+"link": [
+"Decree-Law 4,146 (Portuguese)",
+"https://planalto.gov.br/ccivil_03/Decreto-Lei/1937-1946/Del4146.htm"
+]
+},
+{
+"name": "Paraguay and Uruguay",
+"area": "South America",
+"status": "check",
+"find": "Amethyst geodes and agate at Artigas, Uruguay; opal and agate in Paraguay; Ice Age mammals",
+"rule": "Buy geodes from the mines. Assume fossils are protected and ask the national museum before collecting.",
+"link": null
+},
+{
+"name": "Argentina",
+"area": "South America",
+"status": "closed",
+"find": "Rhodochrosite, the national stone, at Capillitas; agates in Patagonia; petrified forests and giant dinosaurs to see in parks and museums",
+"rule": "Law 25.743 protects fossils as national heritage. Do not collect or export them without a permit.",
+"link": [
+"Law 25.743 (Spanish)",
+"https://www.argentina.gob.ar/normativa/nacional/norma-86356/texto"
+]
+},
+{
+"name": "Chile",
+"area": "South America",
+"status": "closed",
+"find": "Copper minerals such as atacamite and chrysocolla, lapis lazuli, desert salts, meteorites; marine fossils at Caldera to see in museums",
+"rule": "Law 17.288 makes all fossils national monuments, including shells. There is no casual collecting, and travelers have been arrested at airports for carrying fossils.",
+"link": [
+"National Monuments Council",
+"https://www.monumentos.gob.cl/sites/default/files/articles-75052_doc_pdf.pdf"
+]
+}
+]
