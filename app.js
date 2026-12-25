@@ -208,7 +208,7 @@ $('run').onclick = identify; $('stop').onclick = () => ctl.id?.abort();
 $('reset').onclick = () => { shots = []; meta = {}; last = null; drawThumbs(); Object.keys(TESTS).forEach(i => $(i).value = ''); $('cands').innerHTML = ''; $('empty').hidden = false; $('idmsg').textContent = ''; $('run').textContent = 'Identify it'; };
 
 /* ---------- guide ---------- */
-const SEG = [['all', 'Everything'], ['mineral', 'Minerals'], ['rock', 'Rocks'], ['fossil', 'Fossils'], ['time', 'Time scale'], ['rules', 'Collecting rules']]; let seg = 'all', shown = 40, FV = {};
+const SEG = [['all', 'Everything'], ['mineral', 'Minerals'], ['rock', 'Rocks'], ['fossil', 'Fossils'], ['time', 'Time scale'], ['rules', 'Collecting rules'], ['tools', 'Testing tools']]; let seg = 'all', shown = 40, FV = {};
 $('gseg').innerHTML = SEG.map(s => `<button data-s="${s[0]}">${s[1]}</button>`).join('');
 $('gseg').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { seg = b.dataset.s; FV = {}; shown = 40; drawFilters(); drawGuide(); } };
 const FILT = {
@@ -218,7 +218,7 @@ const FILT = {
 };
 function drawFilters() { document.querySelectorAll('#gseg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === seg)); $('filters').innerHTML = (FILT[seg] || []).map(([k, l, o]) => `<label>${l}<select id="g-${k}" data-f="${k}"><option value="">Any</option>${o.map(x => `<option value="${x[0]}">${x[1]}</option>`).join('')}</select></label>`).join(''); }
 $('filters').onchange = e => { FV[e.target.dataset.f] = e.target.value; shown = 40; drawGuide(); };
-$('gq').oninput = () => { shown = 40; if (seg === 'time' || seg === 'rules') { seg = 'all'; drawFilters(); } drawGuide(); }; $('more').onclick = () => { shown += 60; drawGuide(); };
+$('gq').oninput = () => { shown = 40; if (['time', 'rules', 'tools'].includes(seg)) { seg = 'all'; drawFilters(); } drawGuide(); }; $('more').onclick = () => { shown += 60; drawGuide(); };
 const RULES = [
   ['Private land', 'Get the owner’s permission before you enter, dig or keep anything. Note who agreed and when in the find’s land field.', []],
   ['Federal BLM land', 'For personal use you may collect rocks, common invertebrate fossils and common plant fossils in reasonable amounts, set at 25 pounds per person per day. Petrified wood is capped at 25 pounds plus one piece a day and 250 pounds a year. Vertebrate fossils, including bones, teeth and tracks, need a research permit.', [['BLM: collecting fossils', 'https://www.blm.gov/programs/paleontology/collecting-fossils'], ['BLM: can I keep this?', 'https://www.blm.gov/learn/can-i-keep-this']]],
@@ -227,6 +227,18 @@ const RULES = [
   ['Florida state land and rivers', 'Shark and ray teeth, shells and other invertebrates, and plant fossils need no permit. Every other vertebrate fossil, such as mammoth, horse, dugong or turtle, needs a Florida fossil permit from the Florida Museum, and finds must be reported. Some parks and river stretches are closed to collecting.', [['Florida Fossil Permit', 'https://www.floridamuseum.ufl.edu/florida-fossil-permit'], ['Permit questions', 'https://www.floridamuseum.ufl.edu/florida-fossil-permit/faq']]],
   ['Artifacts are not fossils', 'Arrowheads, pottery, worked stone and human remains fall under separate, stricter laws. Leave them where they are and report human remains to the sheriff.', []],
   ['Safe handling', 'Wear eye protection when you break rock. Wash hands after touching lead, arsenic, mercury or uranium minerals. Never lick a specimen, never dry-cut serpentine or fibrous minerals, and stay out of old mines and from under overhangs.', []]];
+// Shop links. No payment is received for any of them. [name, what it does, household stand-in, shop, link]
+const TOOLS = [
+  ['Pocket mineral test kit', 'The best first buy. Streak plates, a glass plate, hand lens, dropper bottle, magnet, nail, penny and hardness scale in one pouch.', 'Everything below, gathered from around the house.', 'Carolina Biological', 'https://www.carolina.com/earth-science-field-equipment/rockmineral-test-kit/GEO9478.pr'],
+  ['Hardness picks or hardness minerals', 'Metal picks give a much closer hardness number than a coin and a nail. The same page has a cheaper set of nine reference minerals.', 'Fingernail, pre-1982 penny, steel nail and a piece of glass.', 'Geology.com store', 'https://geology.com/store/collections/hardness-kit.shtml'],
+  ['Streak plates', 'Unglazed porcelain tiles. White shows dark streaks; black shows pale ones.', 'The rough back of a white bathroom tile.', 'Amazon search', 'https://www.amazon.com/s?k=streak+plates+for+minerals'],
+  ['10x hand lens', 'Shows grain, cleavage, bubbles, tooth serrations and bone texture. A triplet lens stays sharp to the edge.', 'A phone camera zoomed in, held steady.', 'Amazon search', 'https://www.amazon.com/s?k=10x+triplet+loupe+geology'],
+  ['Small neodymium magnet', 'Hang it on a thread to catch weak pulls as well as strong ones.', 'A strong refrigerator or tool magnet.', 'Amazon search', 'https://www.amazon.com/s?k=neodymium+magnet+with+hole'],
+  ['365 nm UV flashlight', 'Makes many calcites, fluorites and some fossils glow. Choose 365 nm with a filter; cheap 395 nm party lights show far less.', 'None that works well.', 'Kingsley North', 'https://kingsleynorth.com/products/convoy-s2-uv-led-flashlight', 'Never shine it at eyes, yours or anyone else’s.'],
+  ['Acid test', 'Shows calcite, limestone and other carbonates by their fizz.', 'White vinegar. It is slower than lab acid and much safer, so start here.', '', ''],
+  ['Kitchen scale and a cup of water', 'Measures specific gravity. Weigh the rock dry. Then hang it on a thread in a cup of water sitting on the scale, not touching the bottom, and note how many grams the reading goes up. Dry weight divided by that rise is the specific gravity.', 'Any digital scale that reads to 0.1 gram.', '', ''],
+  ['Rock hammer', 'For breaking a fresh face. A pointed tip suits hard rock and a chisel edge suits layered, fossil-bearing rock.', 'Do not use a carpenter’s hammer. Its face can chip and throw steel.', 'Geology.com store', 'https://geology.com/store/rock-hammers/pointed-tip-hammers.shtml'],
+  ['Safety glasses', 'Needed any time you hit or scratch rock or glass. Look for the Z87 mark.', 'No substitute.', 'Amazon search', 'https://www.amazon.com/s?k=z87+safety+glasses']];
 function match() {
   const q = $('gq').value.toLowerCase().trim(), kinds = seg === 'all' ? null : seg; const hit = [];
   for (const e of guide) {
@@ -243,8 +255,9 @@ function match() {
 const line = e => e.k === 'mineral' ? `${cap(e.luster)}, hardness ${hard(e)}. ${e.tell}` : e.k === 'rock' ? `${e.cls}. ${e.tell}` : `${e.cls}. ${e.tell}`;
 let cur = [];
 function drawGuide() {
-  const other = seg === 'time' || seg === 'rules'; $('gother').innerHTML = ''; $('glist').hidden = $('gmsg').hidden = other; $('more').hidden = true;
+  const other = ['time', 'rules', 'tools'].includes(seg); $('gother').innerHTML = ''; $('glist').hidden = $('gmsg').hidden = other; $('more').hidden = true;
   if (seg === 'rules') { $('gother').innerHTML = `<p class="mute">A plain summary checked December 2026, not legal advice. Rules change and local closures apply, so confirm with whoever manages the land.</p>` + RULES.map(r => `<div class="rule"><h3>${r[0]}</h3><p>${r[1]}</p>${r[2].map(l => `<a target="_blank" rel="noopener" href="${l[1]}">${l[0]}</a>`).join(' &nbsp; ')}</div>`).join(''); return; }
+  if (seg === 'tools') { $('gother').innerHTML = `<p class="mute">You can start with things from around the house and buy the rest as you need it. These are plain links, not paid ads.</p>` + TOOLS.map(t => `<div class="rule"><h3>${t[0]}</h3><p>${t[1]}</p><p><b>At home:</b> ${t[2]}</p>${t[5] ? `<p style="color:var(--red)">${t[5]}</p>` : ''}${t[4] ? `<a class="btn" target="_blank" rel="noopener" href="${t[4]}">${t[3]}</a>` : ''}</div>`).join(''); return; }
   if (seg === 'time') { $('gother').innerHTML = `<p class="mute">Youngest at the top, the way layers stack. Tap a fossil to open its page.</p>` + [...PER].reverse().map(p => { const f = guide.filter(e => e.k === 'fossil' && e.ma[0] > p[2] && e.ma[1] < p[1] && e.ma[0] - e.ma[1] < 260).sort((a, b) => (a.ma[0] - a.ma[1]) - (b.ma[0] - b.ma[1])).slice(0, 8); return `<div class="per"><div class="c" style="background:${p[3]}">${p[0]}<div style="font-weight:400;font-size:13px">${p[1]} to ${p[2] || 'now'} Ma</div></div><div><p>${p[4]}.</p><div class="row">${f.map(e => `<button data-n="${esc(e.name)}">${esc(e.name)}</button>`).join('')}</div></div></div>`; }).join('') + '<p class="small mute">Ma means million years ago. Boundary ages follow the International Commission on Stratigraphy chart.</p>'; return; }
   if (!guide.length) { $('gmsg').textContent = 'Loading the guide…'; return; }
   cur = match(); const phys = FV.h || FV.c || FV.s || FV.l || FV.y;
@@ -295,6 +308,8 @@ async function ask() {
   finally { busy = false; $('send').disabled = false; $('astop').hidden = true; }
 }
 $('send').onclick = ask; $('astop').onclick = () => ctl.a?.abort(); $('aclear').onclick = () => { if (!busy) { turns = []; drawLog(); } }; $('aq').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && matchMedia('(hover:hover)').matches) { e.preventDefault(); ask(); } };
+
+$('gotools').onclick = () => { seg = 'tools'; FV = {}; drawFilters(); drawGuide(); };
 
 /* ---------- views ---------- */
 const V = ['identify', 'finds', 'guide', 'ask'];
