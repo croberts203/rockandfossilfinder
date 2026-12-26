@@ -1,1 +1,80 @@
-{"name":"Rock and Fossil Finder","short_name":"Rock Finder","start_url":"./","scope":"./","display":"standalone","background_color":"#1b3fa8","theme_color":"#1b3fa8","description":"Identify and log rocks, minerals and fossils.","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
+{
+ "name": "Rock and Fossil Finder",
+ "short_name": "Rock Finder",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#1b3fa8",
+ "theme_color": "#1b3fa8",
+ "description": "Identify and log rocks, minerals and fossils.",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "/",
+ "categories": [
+  "education",
+  "utilities",
+  "lifestyle"
+ ],
+ "shortcuts": [
+  {
+   "name": "Identify a rock",
+   "url": "./#identify"
+  },
+  {
+   "name": "What is near me",
+   "url": "./#near"
+  },
+  {
+   "name": "My finds",
+   "url": "./#finds"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "shots/identify.png",
+   "sizes": "412x824",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Identify from a photo"
+  },
+  {
+   "src": "shots/near.png",
+   "sizes": "412x824",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "What to find near you"
+  },
+  {
+   "src": "shots/key.png",
+   "sizes": "412x824",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Step-by-step rock key"
+  },
+  {
+   "src": "shots/wide.png",
+   "sizes": "1280x800",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "Rock and Fossil Finder on a computer"
+  }
+ ]
+}
