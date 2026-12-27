@@ -138,7 +138,8 @@ async function readExif(file) { // GPS position and capture date from the photo 
   } catch { return {}; }
 }
 let meta = {};
-async function addPhotos(files) {
+let adding = Promise.resolve(); const addPhotos = files => { const l = [...files]; return adding = adding.then(() => addNow(l)).catch(() => { }); };
+async function addNow(files) {
   for (const f of [...files]) { if (shots.length >= 4) { toast('Four photos is the most the AI takes at once.'); break; }
     const x = await readExif(f); if (x.lat != null && meta.lat == null) { meta.lat = x.lat; meta.lng = x.lng; if (!$('t-place').value) $('t-place').value = `${x.lat}, ${x.lng}`; toast('Location read from the photo'); } meta.date ??= x.date;
     try { const blob = await shrink(f), url = URL.createObjectURL(blob); shots.push({ blob, url, bad: await photoCheck(url) }); } catch { toast('That file could not be opened as a photo.'); } }
@@ -306,7 +307,7 @@ $('fit').onclick = e => { const b = e.target.closest('button'); if (!b) return; 
 $('tbox').addEventListener('change', () => { fitN = 8; drawFit(); }); $('t-place').addEventListener('change', () => drawFit());
 const hard = e => e.h[0] === e.h[1] ? `${e.h[0]}` : `${e.h[0]} to ${e.h[1]}`;
 let answers = [];
-async function identify(more) {
+async function identify(more) { await adding;
   if (more !== true) answers = [];
   const facts = Object.entries(TESTS).map(([id, l]) => $(id).value.trim() && `${l}: ${$(id).value.trim()}`).filter(Boolean);
   if (!shots.length && !facts.some(f => !f.startsWith('Found at'))) { $('idmsg').textContent = 'Add a photo, or fill in at least one test.'; return; }
