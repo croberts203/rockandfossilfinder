@@ -490,7 +490,8 @@ const amz = (c, tag) => 'https://www.amazon.com/' + (c[0] === '?' ? 's?k=' + enc
 /* ---------- gear tab: tools to buy, and tools that connect ---------- */
 const GT = ['amazon', 'connect', 'stores'];
 function gearTab(x) { const v = GT.includes(x) ? x : 'amazon'; for (const n of GT) $('g-' + n).hidden = n !== v; $('gtabs').querySelectorAll('a').forEach(a => a.getAttribute('href') === '#gear/' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); if (v !== 'connect') document.dispatchEvent(new Event('gearleave')); }
-const TAG = SITE && !/^android-app:/.test(document.referrer) ? 'cdrstudios-20' : ''; // Amazon approves store apps separately, so no tag inside one
+const STOREAPP = (() => { const n = !!window.ReactNativeWebView; try { if (/^(android-app:|app-info:)/.test(document.referrer)) sessionStorage.setItem('store_app', '1'); return n || sessionStorage.getItem('store_app') === '1'; } catch (e) { return n || /^android-app:/.test(document.referrer); } })();
+const TAG = SITE && !STOREAPP ? 'cdrstudios-20' : ''; // Amazon approves store apps separately, so no tag inside one
 $('amz').innerHTML = AMZ.map(([h, id, l]) => `<h2 style="margin:32px 0 8px">${h}</h2>` + l.map(t => `<div class="rule tool"><h3>${t[0]}</h3><p>${t[1]}</p>${t[3] ? `<p style="color:var(--red)">${t[3]}</p>` : ''}<a class="btn buy" target="_blank" rel="sponsored noopener" href="${esc(amz(t[2], TAG))}">See price on Amazon</a>${TAG ? ' <span class="small mute">Paid link</span>' : ''}</div>`).join('')).join(''); $('amzd').hidden = !TAG;
 let gearCap = 0;
 function drawShop() { const l = TOOLS.map(([h, items, note]) => [h, items.filter(t => !gearCap || (t[6] && t[6] <= gearCap)), note]).filter(x => x[1].length);
