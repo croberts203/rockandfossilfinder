@@ -1,1 +1,3 @@
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||!/wikimedia/.test(i.src))return;const n=+(i.dataset.r||0);if(n>3)return;i.dataset.r=n+1;const u=i.src;setTimeout(()=>{if(i.isConnected&&i.src===u){i.src='';i.src=u}},900*2**n+Math.random()*900)},true)
+// Google Play app: listed for adults, so the Kids pages and links are hidden there.
+try{if(/^android-app:\/\/com\.rockandfossilfinder\./.test(document.referrer))sessionStorage.setItem('play_app','1');if(sessionStorage.getItem('play_app')==='1'){if(/^\/kids\//.test(location.pathname))location.replace('/');document.head.insertAdjacentHTML('beforeend','<style>a[href*="kids/"],a[href$="#kids"]{display:none!important}</style>')}}catch(e){}
