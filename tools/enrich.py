@@ -59,6 +59,8 @@ MORE={
 'meteorite':(['Hold a magnet to it. Most meteorites attract one at least a little.','Look for a thin, dark outer crust, and thumbprint-like dents.','Rub it on unglazed tile. A black or red-brown streak suggests magnetite or hematite instead.','Look for bubbles. A bubbly rock is almost always slag or lava.'],
  [('Who owns a meteorite I find?','In the United States it generally belongs to the landowner. Public land has its own rules, so check before you remove one.'),('Should I cut it to check?','No. Take clear photos and ask a university or museum first. Most will look at photos before the rock.')]),
 }
+import sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from more2 import MORE2;MORE.update(MORE2)
 def table(x,slugs):
     rows=[]
     for s,n in [(None,x['name'])]+slugs:
