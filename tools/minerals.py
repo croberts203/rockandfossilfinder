@@ -77,8 +77,8 @@ def main():
             GR[g].add(k);GR[g].update(x for x in sect(m['src'],r'<h2>Others in the [^<]*') if x in A)
     for g,names in MEMBERS.items():
         for x in names:
-            assert 'guide/'+x in A,x
-            GR[g].add('guide/'+x)
+            if 'guide/'+x in A: GR[g].add('guide/'+x)
+            else: print('no formula on guide page, left out of',g+':',x)
     gof=collections.defaultdict(list)
     for g,x in GR.items():
         for k in x: gof[k].append(g)
